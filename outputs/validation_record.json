@@ -1,0 +1,1012 @@
+{
+  "[ATO] PtC_F2 PtC_1_high_100nm_48.75px_0.143f": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "[ATO] PtC_F2 PtC_2_high_100nm_48.75px_0.143f": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "[CCM] PtC_10_low_100nm_70.67px_0.0559f_left": {
+    "action": "excluded",
+    "confirmed_ids": []
+  },
+  "[CCM] PtC_10_low_100nm_70.67px_0.0559f_centre": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "[CCM] PtC_10_low_100nm_70.67px_0.0559f_right": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "[CCM] PtC_1_high_50nm_30.66px_0.0467f_left": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "[CCM] PtC_1_high_50nm_30.66px_0.0467f_right": {
+    "action": "excluded",
+    "confirmed_ids": []
+  },
+  "[CCM] PtC_27_high_200nm_134.00px_0.174f_left": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "[CCM] PtC_27_high_200nm_134.00px_0.174f_right": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "[CCM] PtC_2_high_50nm_30.66px_0.0467f_left": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "[CCM] PtC_2_high_50nm_30.66px_0.0467f_right": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "[CCM] PtC_3_low_50nm_30.66px_0.0467f_left": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "[CCM] PtC_3_low_50nm_30.66px_0.0467f_right": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "[CCM] PtC_4_low_50nm_30.66px_0.0467f_left": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "[CCM] PtC_4_low_50nm_30.66px_0.0467f_right": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "[CCM] PtC_8_high_100nm_70.67px_0.0559f_left": {
+    "action": "confirmed",
+    "confirmed_ids": []
+  },
+  "[CCM] PtC_8_high_100nm_70.67px_0.0559f_centre": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "[CCM] PtC_8_high_100nm_70.67px_0.0559f_right": {
+    "action": "excluded",
+    "confirmed_ids": []
+  },
+  "[CCM] PtC_9_low_100nm_70.67px_0.0559f_left": {
+    "action": "confirmed",
+    "confirmed_ids": []
+  },
+  "[CCM] PtC_9_low_100nm_70.67px_0.0559f_centre": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "[CCM] PtC_9_low_100nm_70.67px_0.0559f_right": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3
+    ]
+  },
+  "[DoubleCL] PtC_1_high_100nm_78.25px_0.165f": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "[ULTRA]PtC_2_high_200nm_306px_0.200f_left": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "[ULTRA]PtC_2_high_200nm_306px_0.200f_centre": {
+    "action": "excluded",
+    "confirmed_ids": []
+  },
+  "[ULTRA]PtC_2_high_200nm_306px_0.200f_right": {
+    "action": "confirmed",
+    "confirmed_ids": []
+  },
+  "[ATO] PtC_F2 PtC_1_high_100nm_48.75px_0.143f__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ]
+  },
+  "[ATO] PtC_F2 PtC_2_high_100nm_48.75px_0.143f__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ]
+  },
+  "[CCM] PtC_10_low_100nm_70.67px_0.0559f_centre__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  },
+  "[CCM] PtC_10_low_100nm_70.67px_0.0559f_right__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  "[CCM] PtC_1_high_50nm_30.66px_0.0467f_left__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  },
+  "[CCM] PtC_27_high_200nm_134.00px_0.174f_left__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ]
+  },
+  "[CCM] PtC_27_high_200nm_134.00px_0.174f_right__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ]
+  },
+  "[CCM] PtC_2_high_50nm_30.66px_0.0467f_left__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      37,
+      38
+    ]
+  },
+  "[CCM] PtC_2_high_50nm_30.66px_0.0467f_right__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ]
+  },
+  "[CCM] PtC_3_low_50nm_30.66px_0.0467f_left__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ]
+  },
+  "[CCM] PtC_3_low_50nm_30.66px_0.0467f_right__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ]
+  },
+  "[CCM] PtC_4_low_50nm_30.66px_0.0467f_left__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ]
+  },
+  "[CCM] PtC_4_low_50nm_30.66px_0.0467f_right__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ]
+  },
+  "[CCM] PtC_8_high_100nm_70.67px_0.0559f_left__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "[CCM] PtC_8_high_100nm_70.67px_0.0559f_centre__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "[CCM] PtC_9_low_100nm_70.67px_0.0559f_left__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "[CCM] PtC_9_low_100nm_70.67px_0.0559f_centre__clusters": {
+    "action": "excluded",
+    "confirmed_ids": []
+  },
+  "[CCM] PtC_9_low_100nm_70.67px_0.0559f_right__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "[DoubleCL] PtC_1_high_100nm_78.25px_0.165f__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ]
+  },
+  "[ULTRA]PtC_2_high_200nm_306px_0.200f_left__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "[ULTRA]PtC_2_high_200nm_306px_0.200f_right__clusters": {
+    "action": "confirmed",
+    "confirmed_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "[ATO] PtC_F2 PtC_1_high_100nm_48.75px_0.143f__pores": {
+    "action": "ok"
+  },
+  "[ATO] PtC_F2 PtC_2_high_100nm_48.75px_0.143f__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_10_low_100nm_70.67px_0.0559f_centre__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_10_low_100nm_70.67px_0.0559f_right__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_1_high_50nm_30.66px_0.0467f_left__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_27_high_200nm_134.00px_0.174f_left__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_27_high_200nm_134.00px_0.174f_right__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_2_high_50nm_30.66px_0.0467f_left__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_2_high_50nm_30.66px_0.0467f_right__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_3_low_50nm_30.66px_0.0467f_left__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_3_low_50nm_30.66px_0.0467f_right__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_4_low_50nm_30.66px_0.0467f_left__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_4_low_50nm_30.66px_0.0467f_right__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_8_high_100nm_70.67px_0.0559f_left__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_8_high_100nm_70.67px_0.0559f_centre__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_9_low_100nm_70.67px_0.0559f_left__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_9_low_100nm_70.67px_0.0559f_centre__pores": {
+    "action": "ok"
+  },
+  "[CCM] PtC_9_low_100nm_70.67px_0.0559f_right__pores": {
+    "action": "ok"
+  },
+  "[DoubleCL] PtC_1_high_100nm_78.25px_0.165f__pores": {
+    "action": "ok"
+  },
+  "[ULTRA]PtC_2_high_200nm_306px_0.200f_left__pores": {
+    "action": "ok"
+  },
+  "[ULTRA]PtC_2_high_200nm_306px_0.200f_right__pores": {
+    "action": "ok"
+  }
+}
