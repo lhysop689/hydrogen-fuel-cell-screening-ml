@@ -1,42 +1,48 @@
-# SEM → Performance: Morphology-Based Screening of Pt/C Fuel-Cell Catalysts
+# Accelerated Catalyst Screening for Fuel Cells Using SEM and Machine Learning
 
-Machine-learning pipeline that classifies a **platinum-on-carbon (Pt/C)** catalyst as a **high** or
-**low** current-density performer **directly from an SEM image** of its surface — a fast,
-non-destructive alternative to electrochemical testing for hydrogen fuel-cell catalyst screening.
+An end-to-end machine-learning pipeline that takes SEM images of **platinum-on-carbon (Pt/C)**
+fuel-cell catalysts and outputs a binary **high / low current-density** classification at 0.6 V — a
+fast, non-destructive alternative to electrochemical testing for batch catalyst screening. Developed
+in collaboration with industry partner **Sydrogen Energy**.
 
-This is the **semi-automated pipeline** I built for an industry project with **Sydrogen Energy**: the
-scientifically rigorous half that standardises heterogeneous SEM images to a common physical scale,
-extracts morphological features through a human-validated detection workflow, and classifies them with
-a Random Forest.
+This repository is my contribution: the **semi-automated pipeline** — the scientifically rigorous
+variant that applies physical standardisation to make images from different papers, microscopes and
+magnifications directly comparable, extracts multiple morphological features through a human-validated
+detection process, and feeds them to a Random Forest classifier.
 
-> **Note on data & scope.** The SEM images are **cropped from figures in published papers** — not
+> **Note on data & scope.** The SEM images are cropped from figures in published papers — not
 > proprietary Sydrogen data (no matched image/performance data was available; see
 > [`SOURCES.md`](SOURCES.md)). This repository covers the semi-automated pipeline only; a separate
-> deployment-oriented "fully automated" variant (Telegram-bot front-end) is not included. Please treat
-> it as a portfolio snapshot.
+> deployment-ready "fully automated" variant (narrower magnification range, a single
+> simulation-derived proxy parameter, Telegram-bot front-end) is not included. Please treat it as a
+> portfolio snapshot.
 
 ---
 
 ## Problem
 
-Evaluating Pt/C catalyst performance normally requires electrochemical testing — slow,
-equipment-intensive and hard to scale for batch screening. The hypothesis here is that **surface
-morphology** in an SEM image (the size, shape, clustering and spacing of Pt particles on the carbon
-support) correlates with electrochemical performance closely enough to screen from images alone.
+Evaluating Pt/C catalyst performance traditionally requires electrochemical testing —
+time-consuming, equipment-intensive and not easily scalable for batch screening. The core hypothesis
+is that the **surface morphology** of a Pt/C catalyst visible in an SEM image — the size, shape,
+clustering and proximity of platinum particles and agglomerates on the carbon support — differs
+systematically between high- and low-performing catalysts, and can be quantified from images alone.
 
-The dataset is **12 literature SEM images** of Pt/C catalysts with known high/low current-density
-labels at 0.6 V, drawn from several papers, microscopes and magnifications — so the central challenge
-is making them **physically comparable before any feature is measured**.
+Because no proprietary images with matched performance data were available, the dataset was assembled
+from published literature: **12 Pt/C SEM images** with known high/low labels at 0.6 V, captured under
+heterogeneous imaging conditions and magnifications. As the set is small, it is expanded through
+**spatial cropping** — wider images are split into left / centre / right crops — to inflate the
+effective training set to **16 standardised crops** fed to the model.
 
 ## Approach
 
 Two Jupyter notebooks, run in order:
 
 1. **Standardisation & feature extraction** — parse each scale bar to nm-per-pixel, crop a fixed
-   300 nm physical window (augmenting wide images into left/centre/right crops), then extract six
-   morphological features — *Pt particle density, Pt area fraction, pore area fraction, mean cluster
-   aspect ratio, centroid spacing variance, mean edge-to-edge cluster distance* — through a
-   **human-validated** particle/cluster/pore detection workflow.
+   300 nm physical window resized to 512×512 px (augmenting wide images into multiple spatial crops),
+   then extract six morphological features — *Pt particle density, Pt area fraction, pore area
+   fraction, mean cluster aspect ratio, centroid spacing variance, mean edge-to-edge cluster distance*
+   — through a human-validated particle / cluster / pore detection workflow. Every reviewer decision is
+   logged to `validation_record.json`, so the review is resumable across sessions.
    → [`notebooks/1_preprocessing_feature_extraction.ipynb`](notebooks/1_preprocessing_feature_extraction.ipynb)
 2. **Classification** — Random Forest with Leave-One-Out cross-validation (suited to small,
    heterogeneous data), plus prediction on new images.
@@ -46,19 +52,22 @@ Two Jupyter notebooks, run in order:
 
 **Physical-window standardisation & spatial-crop augmentation**
 
-Each image is cropped to a fixed 300 nm window and resized to 512×512 px, so one pixel means the same
-real distance everywhere; wide images yield 2–3 spatial crops.
+Each image is cropped to a fixed 300 nm window and resized to 512×512 px so one pixel represents the
+same real distance everywhere — the key step that makes cross-image comparison valid.
 
-![Cropping](docs/figures/crop_examples.png)
+![Single crop](docs/figures/crop_single.png)
 
-**Human-validated detection**
+*Narrow image → one centre crop. Orange = the 255 px crop box; green = the 300 nm physical window that
+becomes the standardised 512×512 crop.*
 
-Detection is proposed automatically and confirmed by a reviewer; every decision is logged to
-`validation_record.json` so the review is resumable. The ledger is rendered straight from that file.
+Wider images are augmented into multiple spatial crops to enlarge the small dataset:
 
-![Validation ledger](docs/figures/validation_ledger.png)
+![Multiple crops](docs/figures/crop_multi.png)
 
-**Classification performance** (Random Forest, Leave-One-Out CV, 16 pooled crops)
+*Wide image → multiple crops. The green box is the centre crop; the two grey boxes are its left/right
+sibling crops, each processed into its own standardised sample.*
+
+**Classification performance** (Random Forest, Leave-One-Out CV, 16 crops)
 
 ![Performance](docs/figures/performance_summary.png)
 
