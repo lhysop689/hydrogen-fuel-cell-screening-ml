@@ -1,14 +1,16 @@
 # Accelerated Catalyst Screening for Fuel Cells Using SEM and Machine Learning
 
-An end-to-end machine-learning pipeline that takes SEM images of **platinum-on-carbon (Pt/C)**
-fuel-cell catalysts and outputs a binary **high / low current-density** classification at 0.6 V — a
-fast, non-destructive alternative to electrochemical testing for batch catalyst screening. Developed
-in collaboration with industry partner **Sydrogen Energy**.
+This project, a collaboration with hydrogen fuel-cell company **Sydrogen Energy**, asks a simple
+question: can the performance of a **platinum-on-carbon (Pt/C)** catalyst — a critical component of
+proton-exchange-membrane fuel cells — be read directly from an SEM image of its surface, instead of
+measured through slow, equipment-intensive electrochemical testing? The pipeline takes an SEM image as
+input and returns a binary **high / low current-density** classification at 0.6 V, offering a fast,
+non-destructive route to batch catalyst screening.
 
-This repository is my contribution: the **semi-automated pipeline** — the scientifically rigorous
-variant that applies physical standardisation to make images from different papers, microscopes and
-magnifications directly comparable, extracts multiple morphological features through a human-validated
-detection process, and feeds them to a Random Forest classifier.
+This repository contains **my part of that project — the semi-automated pipeline**, the scientifically
+rigorous variant. It applies physical standardisation to make SEM images from different papers,
+microscopes and magnifications directly comparable, extracts morphological features through a
+human-validated detection workflow, and classifies performance with a Random Forest.
 
 > **Note on data & scope.** The SEM images are cropped from figures in published papers — not
 > proprietary Sydrogen data (no matched image/performance data was available; see
