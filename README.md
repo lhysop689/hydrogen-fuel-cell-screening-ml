@@ -14,9 +14,11 @@ papers, microscopes, and magnifications directly comparable, extracts morphologi
 human-validated detection process, and feeds them into a Random Forest classifier.
 
 > **Note on data & scope.** The SEM images are cropped from figures in published papers — not
-> proprietary Sydrogen data (no matched image/performance data was available; see
-> [`SOURCES.md`](SOURCES.md)). This repository covers the semi-automated pipeline only; a separate
-> deployment-ready "fully automated" variant (narrower magnification range, a single
+> proprietary Sydrogen data (no matched image/performance data was available). Only the
+> **open-access (CC BY) images are redistributed here**; the ACS- and Elsevier-licensed images are
+> omitted and must be fetched from their DOIs (see [`SOURCES.md`](SOURCES.md) and
+> [`data/raw/README.md`](data/raw/README.md)). This repository covers the semi-automated pipeline only;
+> a separate deployment-ready "fully automated" variant (narrower magnification range, a single
 > simulation-derived proxy parameter, Telegram-bot front-end) is not included. Please treat it as a
 > portfolio snapshot.
 
@@ -63,12 +65,8 @@ same real distance everywhere — the key step that makes cross-image comparison
 *Narrow image → one centre crop. Orange = the 255 px crop box; green = the 300 nm physical window that
 becomes the standardised 512×512 crop.*
 
-Wider images are augmented into multiple spatial crops to enlarge the small dataset:
-
-![Multiple crops](docs/figures/crop_multi.png)
-
-*Wide image → multiple crops. The green box is the centre crop; the two grey boxes are its left/right
-sibling crops, each processed into its own standardised sample.*
+Wider images are augmented into multiple spatial crops — split into left / centre / right windows, each
+processed into its own standardised sample — to enlarge the small dataset.
 
 **Classification performance** (Random Forest, Leave-One-Out CV, 16 crops)
 
@@ -99,7 +97,7 @@ notebooks/
   1_preprocessing_feature_extraction.ipynb   # scale-bar → crop/augment → human-validated features → CSV
   2_ml_classification.ipynb                   # Random Forest + LOOCV → metrics; predict on new images
 data/
-  raw/            # 12 training SEM images (cropped from papers; see SOURCES.md)
+  raw/            # open-access (CC BY) training images; restricted ones omitted — see data/raw/README.md
   test/           # bundled [LM] demo image (drop your own here to predict)
 outputs/
   summary_features.csv     # feature table from Notebook 1
