@@ -1,98 +1,103 @@
-# SEM → Performance: morphology-based screening of Pt/C fuel-cell catalysts
+# SEM → Performance: Morphology-Based Screening of Pt/C Fuel-Cell Catalysts
 
-Classify a **platinum-on-carbon (Pt/C)** catalyst as a **high** or **low** current-density performer
-**straight from an SEM image** of its surface — no electrochemical test.
+Machine-learning pipeline that classifies a **platinum-on-carbon (Pt/C)** catalyst as a **high** or
+**low** current-density performer **directly from an SEM image** of its surface — a fast,
+non-destructive alternative to electrochemical testing for hydrogen fuel-cell catalyst screening.
 
-Built with industry partner **Sydrogen Energy** as the *semi-automated* half of a hydrogen fuel-cell
-catalyst-screening project. The pipeline standardises heterogeneous SEM images to a common physical
-scale, extracts morphological features through a human-validated workflow, and classifies with a
-Random Forest.
+This is the **semi-automated pipeline** I built for an industry project with **Sydrogen Energy**: the
+scientifically rigorous half that standardises heterogeneous SEM images to a common physical scale,
+extracts morphological features through a human-validated detection workflow, and classifies them with
+a Random Forest.
 
-> **Result:** F1 = **0.76**, AUC-ROC = **0.65** (accuracy 0.69 vs 0.63 majority baseline) —
-> Leave-One-Out cross-validation on 16 pooled images.
+> **Note on data & scope.** The SEM images are **cropped from figures in published papers** — not
+> proprietary Sydrogen data (no matched image/performance data was available; see
+> [`SOURCES.md`](SOURCES.md)). This repository covers the semi-automated pipeline only; a separate
+> deployment-oriented "fully automated" variant (Telegram-bot front-end) is not included. Please treat
+> it as a portfolio snapshot.
 
-## The idea
+---
 
-Electrochemical testing of Pt/C catalysts is slow and hard to batch-screen. The hypothesis is that
-**surface morphology** in an SEM image — the size, shape, clustering and spacing of Pt particles on
-the carbon support — tracks electrochemical performance closely enough to screen from images alone.
+## Problem
 
-No proprietary images were available, so the dataset is built from **SEM figures in published papers**
-(see [SOURCES.md](SOURCES.md)), each with a known high/low label at 0.6 V. Because those figures span
-different microscopes and magnifications, the core challenge is making them **physically comparable
-before measuring anything**.
+Evaluating Pt/C catalyst performance normally requires electrochemical testing — slow,
+equipment-intensive and hard to scale for batch screening. The hypothesis here is that **surface
+morphology** in an SEM image (the size, shape, clustering and spacing of Pt particles on the carbon
+support) correlates with electrochemical performance closely enough to screen from images alone.
 
-## Pipeline
+The dataset is **12 literature SEM images** of Pt/C catalysts with known high/low current-density
+labels at 0.6 V, drawn from several papers, microscopes and magnifications — so the central challenge
+is making them **physically comparable before any feature is measured**.
 
-Two notebooks, run in order:
+## Approach
 
-| Notebook | Does |
-|---|---|
-| [`1_preprocessing_feature_extraction.ipynb`](notebooks/1_preprocessing_feature_extraction.ipynb) | scale-bar parsing → physical-window crop + augmentation → **human-validated** particle/cluster/pore detection → 6 features → `summary_features.csv` |
-| [`2_ml_classification.ipynb`](notebooks/2_ml_classification.ipynb) | feature review → Random Forest + Leave-One-Out CV → metrics & feature importance → predict on new images |
+Two Jupyter notebooks, run in order:
 
-### 1 · Physical standardisation & cropping
+1. **Standardisation & feature extraction** — parse each scale bar to nm-per-pixel, crop a fixed
+   300 nm physical window (augmenting wide images into left/centre/right crops), then extract six
+   morphological features — *Pt particle density, Pt area fraction, pore area fraction, mean cluster
+   aspect ratio, centroid spacing variance, mean edge-to-edge cluster distance* — through a
+   **human-validated** particle/cluster/pore detection workflow.
+   → [`notebooks/1_preprocessing_feature_extraction.ipynb`](notebooks/1_preprocessing_feature_extraction.ipynb)
+2. **Classification** — Random Forest with Leave-One-Out cross-validation (suited to small,
+   heterogeneous data), plus prediction on new images.
+   → [`notebooks/2_ml_classification.ipynb`](notebooks/2_ml_classification.ipynb)
 
-The scale bar is read from each filename, converted to **nm-per-pixel**, and used to crop a fixed
-**300 nm × 300 nm** physical window resized to **512 × 512 px** — so one pixel means the same real
-distance in every image. Wide images are split into 2–3 spatial crops (left/centre/right) for
-augmentation.
+## Selected results
 
-![Standardisation, from a Notebook 1 cell](docs/figures/example_crop.png)
+**Physical-window standardisation & spatial-crop augmentation**
 
-*Notebook 1 output: raw image with the 300 nm window (green) inside the crop box (orange) → centre
-crop → preprocessed 512×512 at 0.586 nm/px.*
+Each image is cropped to a fixed 300 nm window and resized to 512×512 px, so one pixel means the same
+real distance everywhere; wide images yield 2–3 spatial crops.
 
-### 2 · Human-validated feature extraction
+![Cropping](docs/figures/crop_examples.png)
 
-Detection is **semi-automated**: the notebook proposes Pt particles, clusters and pores on each crop
-and the reviewer confirms which are real. Every decision is written to `validation_record.json`, so
-review can be **paused and resumed** without redoing work. The ledger below is rendered straight from
-that file.
+**Human-validated detection**
+
+Detection is proposed automatically and confirmed by a reviewer; every decision is logged to
+`validation_record.json` so the review is resumable. The ledger is rendered straight from that file.
 
 ![Validation ledger](docs/figures/validation_ledger.png)
 
-Six morphological features are then computed per crop — **Pt particle density, Pt area fraction, pore
-area fraction, mean cluster aspect ratio, centroid spacing variance, mean edge-to-edge cluster
-distance** — chosen from literature grounding plus measured class separation. Crops from the same
-source image are averaged before training to limit pseudo-replication.
-
-### 3 · Classification
-
-A **Random Forest** with **Leave-One-Out CV** suits small, heterogeneous data: it resists overfitting,
-captures feature interactions, and exposes interpretable importances. Pt dispersion features
-(particle density, area fraction) and inter-cluster spacing carry most of the signal.
+**Classification performance** (Random Forest, Leave-One-Out CV, 16 pooled crops)
 
 ![Performance](docs/figures/performance_summary.png)
 
-### 4 · Predict on a new image
+| Metric | Value |
+|---|:---:|
+| F1 (primary) | **0.76** |
+| AUC-ROC | 0.65 |
+| Accuracy | 0.69 *(majority baseline 0.63)* |
 
-Notebook 2 pushes any new image through the identical preprocessing and returns HIGH/LOW with a
-probability:
+**Key finding:** Pt-dispersion features (particle density, area fraction) and inter-cluster spacing
+carry most of the signal — consistent with the physics, where Pt dispersion and agglomeration drive
+electrochemically active surface area. Performance is bounded mainly by inconsistent imaging across
+sources and the small dataset, not by the morphological approach itself.
 
-![End-to-end prediction](docs/figures/example_workflow.png)
+**Prediction on a new image**
 
-*Held-out `[LM]` image: raw → preprocessed → Pt particles → Pt clusters → pore mask → **HIGH, p = 0.945** (correct).*
+Notebook 2 pushes any new image through the identical pipeline and returns HIGH/LOW with a probability
+— shown here on the held-out `[LM]` image.
 
-## Repository structure
+![End-to-end prediction](docs/figures/prediction_workflow.png)
+
+## Repository layout
 
 ```
-├── notebooks/          1_… preprocessing + feature extraction, 2_… ML classification
-├── data/
-│   ├── raw/            12 training SEM images (from papers; see SOURCES.md)
-│   └── test/           bundled [LM] demo image (drop your own here to predict)
-├── outputs/
-│   ├── summary_features.csv     feature table from Notebook 1
-│   ├── validation_record.json   human validation decisions (resumable)
-│   └── ml/                      ROC, feature importance, distributions, model + scaler
-├── docs/figures/       figures shown in this README
-├── references/         source papers (PDFs kept local; cited in SOURCES.md)
-├── requirements.txt
-└── SOURCES.md
+notebooks/
+  1_preprocessing_feature_extraction.ipynb   # scale-bar → crop/augment → human-validated features → CSV
+  2_ml_classification.ipynb                   # Random Forest + LOOCV → metrics; predict on new images
+data/
+  raw/            # 12 training SEM images (cropped from papers; see SOURCES.md)
+  test/           # bundled [LM] demo image (drop your own here to predict)
+outputs/
+  summary_features.csv     # feature table from Notebook 1
+  validation_record.json   # human validation decisions (resumable)
+  ml/                      # ROC, feature importance, distributions, trained model + scaler
+docs/figures/     # figures shown above
+references/       # source papers (PDFs kept local; cited in SOURCES.md)
 ```
 
-Standardised crops and per-crop validation summaries are regenerated by Notebook 1 and are
-git-ignored.
+Standardised crops and per-crop validation summaries are regenerated by Notebook 1 and are git-ignored.
 
 ## Filename convention
 
@@ -102,12 +107,10 @@ All metadata is read from the filename — no manual scale entry:
 [Source] PtC_<index>_<high|low>_<scaleNm>nm_<barPx>px_<barFrac>f.png
 ```
 
-e.g. `[CCM] PtC_10_low_100nm_70.67px_0.0559f.png` → CCM source, low performer, 100 nm scale bar that
-is 70.67 px long and spans 5.59 % of the image width.
+e.g. `[CCM] PtC_10_low_100nm_70.67px_0.0559f.png` → CCM source, low performer, 100 nm scale bar that is
+70.67 px long and spans 5.59 % of the image width.
 
 ## Running it
-
-Tested on Python ≥ 3.9 (Anaconda → `jupyter notebook`).
 
 ```bash
 pip install -r requirements.txt
@@ -115,30 +118,19 @@ jupyter lab      # or: jupyter notebook
 ```
 
 **Notebook 1** is interactive by design (respond `all` / `1,3,5` / `none` / `exclude`, or `ok`/`reject`
-for pores). Since `validation_record.json` ships with the repo, it **loads the recorded decisions
+for pores). Because `validation_record.json` ships with the repo, it **loads the recorded decisions
 instead of re-prompting** and reproduces `summary_features.csv` as-is.
 
-**Notebook 2** — to reproduce the reported result, enter at the two prompts:
+**Notebook 2** — to reproduce the reported result, enter at the two prompts: sample exclusions
+`12,15,16,20`, then retain features `2,1,6,3,5,4`. To predict on a new image, drop it in `data/test/`
+using the filename convention above and set its name in the last cell.
 
-- Sample exclusions: `12,15,16,20`
-- Retain features: `2,1,6,3,5,4` (drops `pt_particle_size` and the composite score for weak separation)
+## Author
 
-To predict on a new image, drop it in `data/test/` using the filename convention above, set its name
-in the last cell of Notebook 2, and run.
+**Lee Hui Yu, Sophia** — semi-automated pipeline for an industry project (MS3015) with Sydrogen Energy.
 
-## Scope & limitations
+## Licensing
 
-- **This repo = the semi-automated pipeline only.** The wider project also had a deployment-oriented
-  "fully automated" variant (narrower magnification range, single proxy feature, Telegram-bot
-  front-end) — not included here.
-- **Own-capture experiment:** SEM images were also captured in-house to improve data quality; they did
-  **not** beat the literature set, so the reported model uses the literature images only.
-- **Bounds:** performance is limited mainly by inconsistent imaging across sources and the small
-  dataset (16 pooled images), not by the morphological approach itself. Treat this as a
-  proof-of-concept screen, not a calibrated instrument.
-
-## Attribution
-
-SEM images are cropped from figures in published papers and included for academic, non-commercial
-reproducibility — see [SOURCES.md](SOURCES.md). If you are a rights holder and want an image removed,
-please open an issue.
+No license is granted at this time. Code and figures are shared for portfolio review only; the SEM
+images remain © their respective publishers and are used for non-commercial academic reproducibility
+(see [`SOURCES.md`](SOURCES.md)).
