@@ -8,8 +8,7 @@ not easily scalable for batch screening. The pipeline instead takes an SEM image
 surface and outputs a binary **high / low current-density** classification at 0.6 V, offering a faster,
 non-destructive screening tool.
 
-This repository contains my contribution to the project: the **semi-automated pipeline**, the
-scientifically rigorous variant. It applies physical standardisation to make SEM images from different
+This repository contains my contribution to the project: the **semi-automated pipeline**. It applies physical standardisation to make SEM images from different
 papers, microscopes, and magnifications directly comparable, extracts morphological features through a
 human-validated detection process, and feeds them into a Random Forest classifier.
 
